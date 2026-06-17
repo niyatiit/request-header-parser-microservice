@@ -3,11 +3,14 @@ const cors = require("cors");
 
 const app = express();
 
+app.set("trust proxy", true);
 app.use(cors());
 
 app.get("/", (req, res) => {
   res.send("Request Header Parser Microservice");
 });
+
+// app.set("trust proxy", true);
 
 app.get("/api/whoami", (req, res) => {
   res.json({
